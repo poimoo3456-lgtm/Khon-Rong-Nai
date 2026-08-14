@@ -1,0 +1,4306 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<meta name="theme-color" content="#080808">
+
+<title>โขนโรงใน | Thai Classical Performance</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+Thai:wght@400;500;600;700;800&family=Prompt:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+
+:root{
+  --bg:#070707;
+  --bg2:#101010;
+  --bg3:#171717;
+
+  --gold:#d6a84f;
+  --gold2:#f5dc96;
+  --gold3:#a87825;
+
+  --red:#8d2028;
+  --red2:#551017;
+
+  --white:#faf7ef;
+  --text:#ddd8ce;
+  --muted:#aaa49a;
+
+  --border:rgba(214,168,79,.20);
+  --glass:rgba(255,255,255,.045);
+}
+
+*{
+  box-sizing:border-box;
+  margin:0;
+  padding:0;
+}
+
+html{
+  scroll-behavior:smooth;
+}
+
+body{
+  font-family:"Prompt",sans-serif;
+  background:var(--bg);
+  color:var(--white);
+  overflow:hidden;
+}
+
+/* =========================
+   BACKGROUND
+========================= */
+
+body::before{
+  content:"";
+  position:fixed;
+  inset:0;
+  z-index:-5;
+
+  background:
+    radial-gradient(
+      circle at 15% 15%,
+      rgba(141,32,40,.25),
+      transparent 28%
+    ),
+
+    radial-gradient(
+      circle at 85% 15%,
+      rgba(214,168,79,.12),
+      transparent 25%
+    ),
+
+    radial-gradient(
+      circle at 50% 100%,
+      rgba(141,32,40,.16),
+      transparent 35%
+    ),
+
+    #070707;
+}
+
+body::after{
+  content:"";
+  position:fixed;
+  inset:14px;
+  border:1px solid rgba(214,168,79,.07);
+  pointer-events:none;
+  z-index:999;
+}
+
+/* =========================
+   PRESENTATION
+========================= */
+
+.presentation{
+  width:100vw;
+  height:100vh;
+  position:relative;
+}
+
+.slide{
+  position:absolute;
+  inset:0;
+
+  padding:
+    80px
+    clamp(25px,9vw,130px)
+    100px;
+
+  overflow-y:auto;
+
+  display:none;
+
+  background:
+    radial-gradient(
+      circle at 90% 10%,
+      rgba(214,168,79,.08),
+      transparent 25%
+    );
+
+  scrollbar-width:thin;
+  scrollbar-color:var(--gold) transparent;
+}
+
+.slide.active{
+  display:block;
+  animation:slideIn .45s ease;
+}
+
+@keyframes slideIn{
+
+  from{
+    opacity:0;
+    transform:translateX(30px);
+  }
+
+  to{
+    opacity:1;
+    transform:translateX(0);
+  }
+
+}
+
+/* =========================
+   COVER
+========================= */
+
+.cover{
+  display:none;
+
+  align-items:center;
+  justify-content:center;
+
+  text-align:center;
+
+  background:
+
+    radial-gradient(
+      circle at center,
+      rgba(141,32,40,.30),
+      transparent 38%
+    ),
+
+    radial-gradient(
+      circle at center,
+      rgba(214,168,79,.08),
+      transparent 60%
+    );
+}
+
+.cover.active{
+  display:flex;
+}
+
+.cover-inner{
+  max-width:1100px;
+}
+
+.badge{
+  display:inline-block;
+
+  padding:
+    9px 25px;
+
+  border:
+    1px solid var(--gold);
+
+  border-radius:100px;
+
+  color:var(--gold2);
+
+  letter-spacing:4px;
+
+  font-size:12px;
+
+  margin-bottom:30px;
+}
+
+.cover h1{
+
+  font-family:"Noto Serif Thai",serif;
+
+  font-size:
+    clamp(
+      65px,
+      12vw,
+      155px
+    );
+
+  line-height:1;
+
+  color:var(--gold2);
+
+  text-shadow:
+    0 10px 50px
+    rgba(214,168,79,.18);
+}
+
+.cover h2{
+
+  margin-top:25px;
+
+  font-weight:400;
+
+  font-size:
+    clamp(
+      18px,
+      3vw,
+      30px
+    );
+}
+
+.gold-line{
+
+  width:180px;
+  height:2px;
+
+  margin:35px auto;
+
+  background:
+    linear-gradient(
+      90deg,
+      transparent,
+      var(--gold),
+      transparent
+    );
+}
+
+.cover-sub{
+  color:var(--muted);
+}
+
+/* =========================
+   TITLES
+========================= */
+
+.section-title{
+  margin-bottom:38px;
+}
+
+.section-title small{
+
+  color:var(--gold);
+
+  letter-spacing:4px;
+
+  font-size:12px;
+}
+
+.section-title h2{
+
+  font-family:"Noto Serif Thai",serif;
+
+  color:var(--gold2);
+
+  font-size:
+    clamp(
+      38px,
+      5vw,
+      70px
+    );
+
+  line-height:1.25;
+
+  margin-top:7px;
+}
+
+.section-title p{
+
+  color:var(--muted);
+
+  max-width:950px;
+
+  line-height:2;
+
+  margin-top:12px;
+}
+
+/* =========================
+   GRID
+========================= */
+
+.grid{
+
+  display:grid;
+
+  grid-template-columns:
+    repeat(3,1fr);
+
+  gap:20px;
+}
+
+.grid2{
+
+  display:grid;
+
+  grid-template-columns:
+    repeat(2,1fr);
+
+  gap:22px;
+}
+
+/* =========================
+   CARDS
+========================= */
+
+.card{
+
+  padding:27px;
+
+  border:
+    1px solid var(--border);
+
+  background:
+    linear-gradient(
+      145deg,
+      rgba(255,255,255,.055),
+      rgba(255,255,255,.018)
+    );
+
+  border-radius:20px;
+
+  backdrop-filter:blur(15px);
+
+  transition:
+    transform .3s,
+    border-color .3s,
+    background .3s;
+}
+
+.card:hover{
+
+  transform:
+    translateY(-6px);
+
+  border-color:
+    rgba(214,168,79,.65);
+
+  background:
+    rgba(214,168,79,.07);
+}
+
+.card-icon{
+
+  font-size:40px;
+
+  margin-bottom:14px;
+}
+
+.card h3{
+
+  font-family:"Noto Serif Thai",serif;
+
+  color:var(--gold2);
+
+  font-size:21px;
+
+  margin-bottom:10px;
+}
+
+.card p,
+.card li{
+
+  color:var(--text);
+
+  font-size:15px;
+
+  line-height:2;
+}
+
+.card ul{
+
+  padding-left:20px;
+}
+
+/* =========================
+   HIGHLIGHT
+========================= */
+
+.highlight{
+
+  border-left:
+    4px solid var(--gold);
+
+  padding:
+    25px 30px;
+
+  background:
+    linear-gradient(
+      90deg,
+      rgba(214,168,79,.08),
+      transparent
+    );
+
+  border-radius:
+    0 18px 18px 0;
+
+  color:var(--text);
+
+  line-height:2;
+}
+
+/* =========================
+   TIMELINE
+========================= */
+
+.timeline{
+
+  border-left:
+    2px solid var(--gold);
+
+  padding-left:35px;
+
+  display:grid;
+
+  gap:20px;
+}
+
+.timeline-item{
+
+  position:relative;
+
+  padding:24px;
+
+  border:
+    1px solid var(--border);
+
+  border-radius:18px;
+
+  background:var(--glass);
+}
+
+.timeline-item::before{
+
+  content:"";
+
+  position:absolute;
+
+  left:-43px;
+
+  top:28px;
+
+  width:13px;
+  height:13px;
+
+  border-radius:50%;
+
+  background:var(--gold);
+
+  box-shadow:
+    0 0 0 5px
+    rgba(214,168,79,.12);
+}
+
+.timeline-item h3{
+
+  color:var(--gold2);
+
+  margin-bottom:8px;
+}
+
+.timeline-item p{
+
+  color:var(--text);
+
+  line-height:2;
+}
+
+/* =========================
+   QUOTE
+========================= */
+
+.quote{
+
+  max-width:1000px;
+
+  margin:
+    45px auto;
+
+  text-align:center;
+
+  font-family:
+    "Noto Serif Thai",
+    serif;
+
+  font-size:
+    clamp(
+      24px,
+      4vw,
+      42px
+    );
+
+  line-height:1.8;
+
+  color:var(--gold2);
+}
+
+.quote-mark{
+
+  display:block;
+
+  color:var(--red);
+
+  font-size:75px;
+
+  height:50px;
+}
+
+/* =========================
+   TABLE
+========================= */
+
+.table-wrap{
+
+  overflow-x:auto;
+
+  border-radius:18px;
+}
+
+table{
+
+  width:100%;
+
+  border-collapse:collapse;
+
+  background:
+    rgba(255,255,255,.03);
+}
+
+th,
+td{
+
+  padding:17px;
+
+  border-bottom:
+    1px solid
+    rgba(255,255,255,.09);
+
+  text-align:left;
+}
+
+th{
+
+  background:
+    rgba(141,32,40,.45);
+
+  color:var(--gold2);
+
+  font-weight:600;
+}
+
+td{
+
+  color:var(--text);
+
+  line-height:1.8;
+}
+
+/* =========================
+   MEMBER
+========================= */
+
+.members{
+
+  display:grid;
+
+  grid-template-columns:
+    repeat(3,1fr);
+
+  gap:20px;
+
+  max-width:1050px;
+
+  margin:auto;
+}
+
+.member{
+
+  text-align:center;
+
+  padding:30px;
+
+  border:
+    1px solid var(--border);
+
+  border-radius:20px;
+
+  background:var(--glass);
+
+  transition:.3s;
+}
+
+.member:hover{
+
+  transform:translateY(-6px);
+
+  border-color:
+    rgba(214,168,79,.7);
+}
+
+.member-number{
+
+  width:54px;
+  height:54px;
+
+  display:flex;
+
+  align-items:center;
+  justify-content:center;
+
+  margin:
+    0 auto 16px;
+
+  border-radius:50%;
+
+  border:
+    1px solid var(--gold);
+
+  color:var(--gold2);
+
+  background:
+    rgba(214,168,79,.08);
+}
+
+.member h3{
+
+  font-family:
+    "Noto Serif Thai",
+    serif;
+
+  color:var(--gold2);
+
+  font-size:20px;
+}
+
+/* =========================
+   QUIZ
+========================= */
+
+.quiz{
+
+  max-width:950px;
+
+  margin:auto;
+}
+
+.question{
+
+  padding:25px;
+
+  margin-bottom:20px;
+
+  border:
+    1px solid var(--border);
+
+  border-radius:18px;
+
+  background:var(--glass);
+}
+
+.question h3{
+
+  color:var(--gold2);
+
+  margin-bottom:15px;
+}
+
+.option{
+
+  display:block;
+
+  padding:13px 15px;
+
+  margin:8px 0;
+
+  border:
+    1px solid
+    rgba(255,255,255,.08);
+
+  border-radius:10px;
+
+  cursor:pointer;
+
+  transition:.2s;
+}
+
+.option:hover{
+
+  background:
+    rgba(214,168,79,.08);
+}
+
+.option input{
+
+  margin-right:8px;
+}
+
+.quiz-btn{
+
+  border:
+    1px solid var(--gold);
+
+  background:transparent;
+
+  color:var(--gold2);
+
+  padding:
+    13px 30px;
+
+  border-radius:100px;
+
+  cursor:pointer;
+
+  font-family:inherit;
+
+  font-size:16px;
+}
+
+.quiz-btn:hover{
+
+  background:var(--red);
+}
+
+#quizResult{
+
+  margin-top:20px;
+
+  color:var(--gold2);
+
+  font-size:20px;
+}
+
+/* =========================
+   SOURCES
+========================= */
+
+.source{
+
+  display:flex;
+
+  gap:18px;
+
+  align-items:flex-start;
+
+  padding:20px;
+
+  border-bottom:
+    1px solid
+    rgba(255,255,255,.08);
+}
+
+.source-number{
+
+  color:var(--gold);
+
+  font-size:20px;
+
+  font-weight:bold;
+}
+
+.source h3{
+
+  color:var(--gold2);
+
+  margin-bottom:5px;
+}
+
+.source p{
+
+  color:var(--muted);
+
+  line-height:1.8;
+}
+
+/* =========================
+   NAVIGATION
+========================= */
+
+.slide-number{
+
+  position:absolute;
+
+  right:40px;
+
+  top:25px;
+
+  color:var(--gold);
+
+  font-size:13px;
+
+  letter-spacing:2px;
+}
+
+.controls{
+
+  position:fixed;
+
+  right:28px;
+
+  bottom:20px;
+
+  display:flex;
+
+  gap:8px;
+
+  z-index:100;
+}
+
+.controls button{
+
+  width:47px;
+  height:47px;
+
+  border-radius:50%;
+
+  border:
+    1px solid
+    rgba(214,168,79,.5);
+
+  background:
+    rgba(0,0,0,.75);
+
+  color:var(--gold2);
+
+  font-size:22px;
+
+  cursor:pointer;
+}
+
+.controls button:hover{
+
+  background:var(--red);
+}
+
+.fullscreen{
+
+  position:fixed;
+
+  right:28px;
+  top:20px;
+
+  z-index:100;
+
+  padding:
+    8px 17px;
+
+  border:
+    1px solid
+    rgba(214,168,79,.4);
+
+  border-radius:100px;
+
+  background:
+    rgba(0,0,0,.6);
+
+  color:var(--gold2);
+
+  cursor:pointer;
+}
+
+.dots{
+
+  position:fixed;
+
+  left:28px;
+
+  bottom:31px;
+
+  max-width:55vw;
+
+  display:flex;
+
+  gap:6px;
+
+  flex-wrap:wrap;
+
+  z-index:100;
+}
+
+.dot{
+
+  width:7px;
+  height:7px;
+
+  border-radius:50%;
+
+  background:#555;
+
+  cursor:pointer;
+}
+
+.dot.active{
+
+  background:var(--gold);
+
+  transform:scale(1.5);
+}
+
+.progress{
+
+  position:fixed;
+
+  left:0;
+  bottom:0;
+
+  height:4px;
+
+  background:var(--gold);
+
+  width:0;
+
+  z-index:200;
+
+  transition:.3s;
+}
+
+/* =========================
+   FOOTER
+========================= */
+
+.footer{
+
+  text-align:center;
+
+  margin-top:35px;
+
+  color:#777;
+
+  font-size:13px;
+}
+
+/* =========================
+   MOBILE
+========================= */
+
+@media(max-width:850px){
+
+  body::after{
+    display:none;
+  }
+
+  .slide{
+
+    padding:
+      60px 22px 100px;
+  }
+
+  .grid,
+  .grid2,
+  .members{
+
+    grid-template-columns:1fr;
+  }
+
+  .cover h1{
+
+    font-size:65px;
+  }
+
+  .slide-number{
+
+    right:20px;
+
+    top:18px;
+  }
+
+  .controls{
+
+    right:15px;
+
+    bottom:15px;
+  }
+
+  .dots{
+
+    left:15px;
+
+    bottom:28px;
+  }
+
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="presentation">
+
+<!-- =====================================================
+     01 COVER
+===================================================== -->
+
+<section class="slide cover active">
+
+<div class="cover-inner">
+
+<span class="badge">
+THAI CLASSICAL PERFORMANCE
+</span>
+
+<h1>
+โขนโรงใน
+</h1>
+
+<div class="gold-line"></div>
+
+<h2>
+ศิลปะการแสดงชั้นสูงของไทย
+</h2>
+
+<p
+class="cover-sub"
+style="margin-top:25px"
+>
+งานนำเสนอรายวิชานาฏศิลป์และศิลปวัฒนธรรมไทย
+</p>
+
+</div>
+
+</section>
+
+
+<!-- =====================================================
+     02 INTRO
+===================================================== -->
+
+<section class="slide">
+
+<div class="slide-number">
+02 / 35
+</div>
+
+<div class="section-title">
+
+<small>
+INTRODUCTION
+</small>
+
+<h2>
+ความหมายของโขน
+</h2>
+
+<p>
+โขนเป็นนาฏกรรมชั้นสูงของไทย
+ที่มีพัฒนาการมาอย่างยาวนาน
+และประกอบด้วยศิลปะหลายแขนง
+ทั้งนาฏศิลป์ ดนตรี วรรณคดี
+งานช่าง และการพากย์เจรจา
+</p>
+
+</div>
+
+<div class="highlight">
+
+<strong>
+โขน
+</strong>
+เป็นการแสดงที่ใช้ท่ารำและท่าทางประกอบการดำเนินเรื่อง
+มีการพากย์และเจรจาเป็นส่วนสำคัญ
+โดยเรื่องที่ใช้แสดงมีความสัมพันธ์อย่างใกล้ชิดกับ
+<strong>รามเกียรติ์</strong>
+
+</div>
+
+<div
+class="grid"
+style="margin-top:25px"
+>
+
+<div class="card">
+
+<div class="card-icon">
+🎭
+</div>
+
+<h3>
+นาฏศิลป์
+</h3>
+
+<p>
+ใช้ท่ารำ การเคลื่อนไหว
+และภาษาท่าทางเพื่อสื่อความหมาย
+</p>
+
+</div>
+
+<div class="card">
+
+<div class="card-icon">
+🎶
+</div>
+
+<h3>
+ดนตรี
+</h3>
+
+<p>
+ใช้ดนตรีไทยประกอบ
+และกำกับอารมณ์ของการแสดง
+</p>
+
+</div>
+
+<div class="card">
+
+<div class="card-icon">
+📖
+</div>
+
+<h3>
+วรรณคดี
+</h3>
+
+<p>
+มีรามเกียรติ์เป็นวรรณคดีสำคัญ
+ที่นำมาใช้สร้างบทการแสดง
+</p>
+
+</div>
+
+</div>
+
+</section>
+
+
+<!-- =====================================================
+     03 KHON RONG NAI
+===================================================== -->
+
+<section class="slide">
+
+<div class="slide-number">
+03 / 35
+</div>
+
+<div class="section-title">
+
+<small>
+KHON RONG NAI
+</small>
+
+<h2>
+โขนโรงในคืออะไร?
+</h2>
+
+</div>
+
+<div class="highlight">
+
+โขนโรงในเป็นรูปแบบการแสดงที่
+<strong>นำโขนมาผสมกับละคร</strong>
+โดยยังคงลักษณะสำคัญของโขน
+เช่น การรำ การเต้น การพากย์ และการเจรจา
+พร้อมนำเพลงขับร้องและเพลงประกอบกิริยา
+แบบละครในเข้ามาผสมผสาน
+</div>
+
+<div
+class="grid2"
+style="margin-top:25px"
+>
+
+<div class="card">
+
+<h3>
+🎭 ส่วนที่มาจากโขน
+</h3>
+
+<ul>
+
+<li>
+การออกท่ารำและท่าเต้น
+</li>
+
+<li>
+การพากย์
+</li>
+
+<li>
+การเจรจา
+</li>
+
+<li>
+การใช้เพลงหน้าพาทย์
+</li>
+
+</ul>
+
+</div>
+
+<div class="card">
+
+<h3>
+🎼 ส่วนที่มาจากละครใน
+</h3>
+
+<ul>
+
+<li>
+เพลงขับร้อง
+</li>
+
+<li>
+เพลงประกอบกิริยา
+</li>
+
+<li>
+ลีลาการแสดงที่ละเอียดอ่อน
+</li>
+
+<li>
+การดำเนินเรื่องที่มีความประณีต
+</li>
+
+</ul>
+
+</div>
+
+</div>
+
+</section>
+
+
+<!-- =====================================================
+     04 HISTORY
+===================================================== -->
+
+<section class="slide">
+
+<div class="slide-number">
+04 / 35
+</div>
+
+<div class="section-title">
+
+<small>
+HISTORY
+</small>
+
+<h2>
+ประวัติความเป็นมาของโขน
+</h2>
+
+</div>
+
+<div class="timeline">
+
+<div class="timeline-item">
+
+<h3>
+รากฐานในอดีต
+</h3>
+
+<p>
+โขนเป็นมหรสพสำคัญของไทย
+และมีพัฒนาการต่อเนื่องมาเป็นเวลานาน
+โดยมีการผสมผสานศิลปะหลายแขนง
+จนเกิดเป็นรูปแบบการแสดงที่มีเอกลักษณ์
+</p>
+
+</div>
+
+<div class="timeline-item">
+
+<h3>
+การผสมผสานศิลปะ
+</h3>
+
+<p>
+องค์ประกอบของโขนมีความเกี่ยวข้องกับ
+การพากย์ การเจรจา ดนตรี
+การรำ และศิลปะการทำหัวโขน
+</p>
+
+</div>
+
+<div class="timeline-item">
+
+<h3>
+การพัฒนารูปแบบ
+</h3>
+
+<p>
+เมื่อเวลาผ่านไป โขนพัฒนารูปแบบการแสดง
+ให้เหมาะสมกับสถานที่และลักษณะของงาน
+จนเกิดประเภทต่าง ๆ
+</p>
+
+</div>
+
+<div class="timeline-item">
+
+<h3>
+การเกิดโขนโรงใน
+</h3>
+
+<p>
+เกิดการนำรูปแบบของโขน
+มาผสมผสานกับลักษณะของละครใน
+โดยเฉพาะเพลงขับร้องและเพลงประกอบกิริยา
+</p>
+
+</div>
+
+</div>
+
+</section>
+
+
+<!-- =====================================================
+     05 5 TYPES
+===================================================== -->
+
+<section class="slide">
+
+<div class="slide-number">
+05 / 35
+</div>
+
+<div class="section-title">
+
+<small>
+5 TYPES OF KHON
+</small>
+
+<h2>
+ประเภทของการแสดงโขน
+</h2>
+
+<p>
+กรมศิลปากรจำแนกการแสดงโขนออกเป็น 5 ประเภทหลัก
+</p>
+
+</div>
+
+<div class="grid">
+
+<div class="card">
+
+<div class="card-icon">
+🌳
+</div>
+
+<h3>
+1. โขนกลางแปลง
+</h3>
+
+<p>
+แสดงในบริเวณกว้างหรือกลางสนาม
+เหมาะกับฉากที่มีการยกทัพและการรบ
+</p>
+
+</div>
+
+<div class="card">
+
+<div class="card-icon">
+🏛️
+</div>
+
+<h3>
+2. โขนโรงนอก
+</h3>
+
+<p>
+เรียกอีกอย่างว่าโขนนั่งราว
+ผู้แสดงมีราวสำหรับนั่งเมื่อไม่ได้แสดง
+</p>
+
+</div>
+
+<div class="card">
+
+<div class="card-icon">
+🖼️
+</div>
+
+<h3>
+3. โขนหน้าจอ
+</h3>
+
+<p>
+แสดงบริเวณหน้าจอ
+ซึ่งมีความสัมพันธ์กับการเล่นหนังใหญ่
+</p>
+
+</div>
+
+<div class="card">
+
+<div class="card-icon">
+🎭
+</div>
+
+<h3>
+4. โขนโรงใน
+</h3>
+
+<p>
+นำโขนมาผสมกับละคร
+มีทั้งรำ เต้น พากย์ เจรจา
+และการขับร้องแบบละครใน
+</p>
+
+</div>
+
+<div class="card">
+
+<div class="card-icon">
+🎬
+</div>
+
+<h3>
+5. โขนฉาก
+</h3>
+
+<p>
+ใช้ฉากประกอบเรื่อง
+และเปลี่ยนฉากตามเหตุการณ์
+</p>
+
+</div>
+
+</div>
+
+</section>
+
+
+<!-- =====================================================
+     06 RELATION
+===================================================== -->
+
+<section class="slide">
+
+<div class="slide-number">
+06 / 35
+</div>
+
+<div class="section-title">
+
+<small>
+RELATION
+</small>
+
+<h2>
+โขนโรงในกับละครใน
+</h2>
+
+</div>
+
+<div class="grid2">
+
+<div class="card">
+
+<h3>
+🎭 โขน
+</h3>
+
+<p>
+เน้นท่ารำ การเต้น
+การพากย์ และการเจรจา
+รวมถึงการใช้เพลงหน้าพาทย์
+ในการดำเนินการแสดง
+</p>
+
+</div>
+
+<div class="card">
+
+<h3>
+🎼 ละครใน
+</h3>
+
+<p>
+มีความประณีตด้านลีลาท่ารำ
+และมีเพลงขับร้องเป็นองค์ประกอบสำคัญ
+</p>
+
+</div>
+
+</div>
+
+<div class="quote">
+
+<span class="quote-mark">
+“
+</span>
+
+โขนโรงในจึงเป็นการผสมผสาน
+จุดเด่นของศิลปะการแสดงทั้งสองรูปแบบ
+
+</div>
+
+</section>
+
+
+<!-- =====================================================
+     07 CHARACTERISTICS
+===================================================== -->
+
+<section class="slide">
+
+<div class="slide-number">
+07 / 35
+</div>
+
+<div class="section-title">
+
+<small>
+CHARACTERISTICS
+</small>
+
+<h2>
+ลักษณะเด่นของโขนโรงใน
+</h2>
+
+</div>
+
+<div class="grid">
+
+<div class="card">
+<div class="card-icon">💃</div>
+<h3>ท่ารำ</h3>
+<p>
+มีความประณีตและเป็นแบบแผน
+ต้องอาศัยการฝึกฝนอย่างต่อเนื่อง
+</p>
+</div>
+
+<div class="card">
+<div class="card-icon">🏃</div>
+<h3>ท่าเต้น</h3>
+<p>
+ใช้ในการถ่ายทอดการเคลื่อนไหว
+และเหตุการณ์บางประเภท
+</p>
+</div>
+
+<div class="card">
+<div class="card-icon">🎤</div>
+<h3>การพากย์</h3>
+<p>
+ช่วยเล่าเรื่องและถ่ายทอดเหตุการณ์
+ที่เกิดขึ้นบนเวที
+</p>
+</div>
+
+<div class="card">
+<div class="card-icon">🗣️</div>
+<h3>การเจรจา</h3>
+<p>
+ช่วยให้เกิดบทสนทนา
+และทำให้เรื่องดำเนินไป
+</p>
+</div>
+
+<div class="card">
+<div class="card-icon">🎼</div>
+<h3>การขับร้อง</h3>
+<p>
+เป็นองค์ประกอบสำคัญ
+ที่แสดงลักษณะของโรงใน
+</p>
+</div>
+
+<div class="card">
+<div class="card-icon">👘</div>
+<h3>เครื่องแต่งกาย</h3>
+<p>
+มีความประณีตและใช้แสดง
+ประเภทหรือลักษณะของตัวละคร
+</p>
+</div>
+
+</div>
+
+</section>
+
+
+<!-- =====================================================
+     08 PERFORMANCE
+===================================================== -->
+
+<section class="slide">
+
+<div class="slide-number">
+08 / 35
+</div>
+
+<div class="section-title">
+
+<small>
+PERFORMANCE
+</small>
+
+<h2>
+องค์ประกอบของการแสดง
+</h2>
+
+</div>
+
+<div class="table-wrap">
+
+<table>
+
+<thead>
+
+<tr>
+
+<th>
+องค์ประกอบ
+</th>
+
+<th>
+หน้าที่
+</th>
+
+<th>
+ความสำคัญ
+</th>
+
+</tr>
+
+</thead>
+
+<tbody>
+
+<tr>
+
+<td>
+ผู้แสดง
+</td>
+
+<td>
+ถ่ายทอดบทบาทผ่านท่ารำและการเคลื่อนไหว
+</td>
+
+<td>
+ทำให้เรื่องราวมีชีวิต
+</td>
+
+</tr>
+
+<tr>
+
+<td>
+ผู้พากย์
+</td>
+
+<td>
+บอกเรื่องและเหตุการณ์
+</td>
+
+<td>
+ช่วยให้ผู้ชมเข้าใจเนื้อหา
+</td>
+
+</tr>
+
+<tr>
+
+<td>
+ผู้เจรจา
+</td>
+
+<td>
+ถ่ายทอดบทสนทนา
+</td>
+
+<td>
+สร้างอารมณ์และความต่อเนื่อง
+</td>
+
+</tr>
+
+<tr>
+
+<td>
+นักดนตรี
+</td>
+
+<td>
+บรรเลงดนตรีประกอบ
+</td>
+
+<td>
+กำกับจังหวะและอารมณ์
+</td>
+
+</tr>
+
+<tr>
+
+<td>
+ผู้ขับร้อง
+</td>
+
+<td>
+ขับร้องบทเพลง
+</td>
+
+<td>
+เพิ่มความไพเราะ
+</td>
+
+</tr>
+
+</tbody>
+
+</table>
+
+</div>
+
+</section>
+
+
+<!-- =====================================================
+     09 DANCE
+===================================================== -->
+
+<section class="slide">
+
+<div class="slide-number">
+09 / 35
+</div>
+
+<div class="section-title">
+
+<small>
+THAI DANCE
+</small>
+
+<h2>
+การรำและการเคลื่อนไหว
+</h2>
+
+</div>
+
+<div class="grid2">
+
+<div class="card">
+
+<h3>
+💃 ท่ารำ
+</h3>
+
+<p>
+ท่ารำของโขนมีแบบแผน
+และใช้ส่วนต่าง ๆ ของร่างกาย
+เพื่อสื่อความหมายแทนคำพูด
+</p>
+
+</div>
+
+<div class="card">
+
+<h3>
+👐 ภาษาท่าทาง
+</h3>
+
+<p>
+มือ แขน ลำตัว ศีรษะ
+และการเคลื่อนไหวของเท้า
+สามารถใช้แทนความหมายต่าง ๆ
+</p>
+
+</div>
+
+<div class="card">
+
+<h3>
+⚔️ ท่ารบ
+</h3>
+
+<p>
+ใช้การเคลื่อนไหวที่สอดคล้องกับ
+เหตุการณ์การต่อสู้และการยกทัพ
+</p>
+
+</div>
+
+<div class="card">
+
+<h3>
+🎭 บุคลิกตัวละคร
+</h3>
+
+<p>
+ลีลาการเคลื่อนไหวช่วยสะท้อน
+ลักษณะและบุคลิกของตัวละคร
+</p>
+
+</div>
+
+</div>
+
+</section>
+
+
+<!-- =====================================================
+     10 PAK / DIALOGUE
+===================================================== -->
+
+<section class="slide">
+
+<div class="slide-number">
+10 / 35
+</div>
+
+<div class="section-title">
+
+<small>
+NARRATION & DIALOGUE
+</small>
+
+<h2>
+การพากย์และการเจรจา
+</h2>
+
+</div>
+
+<div class="highlight">
+
+การพากย์และการเจรจาเป็นองค์ประกอบสำคัญ
+ของการแสดงโขน เพราะช่วยถ่ายทอดเรื่องราว
+อารมณ์ และบทสนทนาของตัวละคร
+</div>
+
+<div
+class="grid2"
+style="margin-top:25px"
+>
+
+<div class="card">
+
+<h3>
+🎤 การพากย์
+</h3>
+
+<p>
+ผู้พากย์เป็นผู้ถ่ายทอดเรื่องราว
+แทนตัวละครบางประเภท
+โดยใช้ทำนองและจังหวะที่เหมาะสม
+</p>
+
+</div>
+
+<div class="card">
+
+<h3>
+🗣️ การเจรจา
+</h3>
+
+<p>
+เป็นการถ่ายทอดบทสนทนา
+และสามารถปรับอารมณ์
+ให้เหมาะกับสถานการณ์
+</p>
+
+</div>
+
+</div>
+
+</section>
+
+
+<!-- =====================================================
+     11 MUSIC
+===================================================== -->
+
+<section class="slide">
+
+<div class="slide-number">
+11 / 35
+</div>
+
+<div class="section-title">
+
+<small>
+MUSIC
+</small>
+
+<h2>
+ดนตรีประกอบการแสดง
+</h2>
+
+</div>
+
+<div class="grid">
+
+<div class="card">
+
+<div class="card-icon">
+🥁
+</div>
+
+<h3>
+ระนาด
+</h3>
+
+<p>
+ใช้สร้างทำนองและจังหวะ
+ให้กับการบรรเลงปี่พาทย์
+</p>
+
+</div>
+
+<div class="card">
+
+<div class="card-icon">
+🔔
+</div>
+
+<h3>
+ฆ้องวง
+</h3>
+
+<p>
+เป็นเครื่องดนตรีสำคัญ
+สำหรับดำเนินทำนอง
+</p>
+
+</div>
+
+<div class="card">
+
+<div class="card-icon">
+🎷
+</div>
+
+<h3>
+ปี่
+</h3>
+
+<p>
+ให้เสียงที่โดดเด่น
+และช่วยสร้างอารมณ์ในการแสดง
+</p>
+
+</div>
+
+<div class="card">
+
+<div class="card-icon">
+🥁
+</div>
+
+<h3>
+เครื่องกำกับจังหวะ
+</h3>
+
+<p>
+ช่วยควบคุมจังหวะและความพร้อม
+ของการแสดง
+</p>
+
+</div>
+
+</div>
+
+</section>
+
+
+<!-- =====================================================
+     12 SINGING
+===================================================== -->
+
+<section class="slide">
+
+<div class="slide-number">
+12 / 35
+</div>
+
+<div class="section-title">
+
+<small>
+VOCAL
+</small>
+
+<h2>
+การขับร้อง
+</h2>
+
+</div>
+
+<div class="highlight">
+
+จุดเด่นสำคัญของโขนโรงในคือ
+การนำเพลงขับร้องและเพลงประกอบกิริยา
+ในลักษณะของละครในเข้ามาผสมกับโขน
+</div>
+
+<div class="grid" style="margin-top:25px">
+
+<div class="card">
+
+<h3>
+🎵 ถ่ายทอดอารมณ์
+</h3>
+
+<p>
+เพลงช่วยสื่อความรู้สึก
+ของตัวละครและเหตุการณ์
+</p>
+
+</div>
+
+<div class="card">
+
+<h3>
+📖 ดำเนินเรื่อง
+</h3>
+
+<p>
+เพลงสามารถช่วยเชื่อมโยงเหตุการณ์
+และทำให้การดำเนินเรื่องต่อเนื่อง
+</p>
+
+</div>
+
+<div class="card">
+
+<h3>
+🎭 สร้างบรรยากาศ
+</h3>
+
+<p>
+เสียงร้องร่วมกับดนตรี
+ช่วยสร้างบรรยากาศของแต่ละฉาก
+</p>
+
+</div>
+
+</div>
+
+</section>
+
+
+<!-- =====================================================
+     13 COSTUME
+===================================================== -->
+
+<section class="slide">
+
+<div class="slide-number">
+13 / 35
+</div>
+
+<div class="section-title">
+
+<small>
+COSTUME
+</small>
+
+<h2>
+เครื่องแต่งกาย
+</h2>
+
+<p>
+เครื่องแต่งกายโขนเป็นงานศิลป์
+ที่มีรายละเอียดและความประณีตสูง
+</p>
+
+</div>
+
+<div class="grid">
+
+<div class="card">
+
+<h3>
+👑 ศิราภรณ์
+</h3>
+
+<p>
+เครื่องประดับศีรษะ
+เช่น ชฎา ช่วยแสดงฐานะ
+และลักษณะของตัวละคร
+</p>
+
+</div>
+
+<div class="card">
+
+<h3>
+🎭 หัวโขน
+</h3>
+
+<p>
+ใช้กับตัวละครบางประเภท
+โดยมีรูปแบบแตกต่างกัน
+ตามตัวละคร
+</p>
+
+</div>
+
+<div class="card">
+
+<h3>
+✨ เครื่องประดับ
+</h3>
+
+<p>
+ประกอบด้วยเครื่องประดับ
+หลายชนิดเพื่อเพิ่มความสง่างาม
+</p>
+
+</div>
+
+<div class="card">
+
+<h3>
+👘 เสื้อผ้า
+</h3>
+
+<p>
+ใช้รูปแบบและลวดลาย
+ตามขนบของนาฏศิลป์ไทย
+</p>
+
+</div>
+
+</div>
+
+</section>
+
+
+<!-- =====================================================
+     14 HEAD MASK
+===================================================== -->
+
+<section class="slide">
+
+<div class="slide-number">
+14 / 35
+</div>
+
+<div class="section-title">
+
+<small>
+KHON MASK
+</small>
+
+<h2>
+หัวโขน
+</h2>
+
+</div>
+
+<div class="highlight">
+
+หัวโขนเป็นงานประณีตศิลป์ที่มีบทบาทสำคัญ
+ในการสร้างภาพจำของตัวละคร
+โดยเฉพาะตัวละครฝ่ายยักษ์และลิง
+</div>
+
+<div class="grid">
+
+<div class="card">
+
+<h3>
+👹 ยักษ์
+</h3>
+
+<p>
+หัวโขนยักษ์มีลักษณะ
+แสดงความดุดันและอำนาจ
+</p>
+
+</div>
+
+<div class="card">
+
+<h3>
+🐒 ลิง
+</h3>
+
+<p>
+หัวโขนลิงมีลักษณะเฉพาะ
+และใช้จำแนกตัวละครต่าง ๆ
+</p>
+
+</div>
+
+<div class="card">
+
+<h3>
+🎨 สีและลวดลาย
+</h3>
+
+<p>
+สีและรายละเอียดบนหัวโขน
+ช่วยให้สามารถแยกตัวละครได้
+</p>
+
+</div>
+
+</div>
+
+</section>
+
+
+<!-- =====================================================
+     15 CHARACTERS
+===================================================== -->
+
+<section class="slide">
+
+<div class="slide-number">
+15 / 35
+</div>
+
+<div class="section-title">
+
+<small>
+CHARACTERS
+</small>
+
+<h2>
+ประเภทตัวละคร
+</h2>
+
+</div>
+
+<div class="grid">
+
+<div class="card">
+
+<div class="card-icon">
+👑
+</div>
+
+<h3>
+ตัวพระ
+</h3>
+
+<p>
+ตัวละครฝ่ายกษัตริย์หรือวีรบุรุษ
+มีลีลาท่ารำสง่างาม
+</p>
+
+</div>
+
+<div class="card">
+
+<div class="card-icon">
+🌸
+</div>
+
+<h3>
+ตัวนาง
+</h3>
+
+<p>
+ตัวละครหญิง
+มีลีลาท่ารำอ่อนช้อยและประณีต
+</p>
+
+</div>
+
+<div class="card">
+
+<div class="card-icon">
+👹
+</div>
+
+<h3>
+ตัวยักษ์
+</h3>
+
+<p>
+ตัวละครฝ่ายยักษ์
+มีลักษณะท่าทางแข็งแรงและทรงพลัง
+</p>
+
+</div>
+
+<div class="card">
+
+<div class="card-icon">
+🐒
+</div>
+
+<h3>
+ตัวลิง
+</h3>
+
+<p>
+ตัวละครวานร
+มีลีลาคล่องแคล่วและมีชีวิตชีวา
+</p>
+
+</div>
+
+</div>
+
+</section>
+
+
+<!-- =====================================================
+     16 RAMA
+===================================================== -->
+
+<section class="slide">
+
+<div class="slide-number">
+16 / 35
+</div>
+
+<div class="section-title">
+
+<small>
+CHARACTER
+</small>
+
+<h2>
+พระราม
+</h2>
+
+</div>
+
+<div class="grid2">
+
+<div class="card">
+
+<div class="card-icon">
+👑
+</div>
+
+<h3>
+บทบาท
+</h3>
+
+<p>
+พระรามเป็นตัวละครสำคัญ
+และเป็นศูนย์กลางของเหตุการณ์
+ในรามเกียรติ์หลายตอน
+</p>
+
+</div>
+
+<div class="card">
+
+<h3>
+คุณลักษณะ
+</h3>
+
+<ul>
+
+<li>
+มีความรับผิดชอบ
+</li>
+
+<li>
+ยึดมั่นในหน้าที่
+</li>
+
+<li>
+มีความกล้าหาญ
+</li>
+
+<li>
+ให้ความสำคัญกับคุณธรรม
+</li>
+
+</ul>
+
+</div>
+
+</div>
+
+</section>
+
+
+<!-- =====================================================
+     17 SIDA
+===================================================== -->
+
+<section class="slide">
+
+<div class="slide-number">
+17 / 35
+</div>
+
+<div class="section-title">
+
+<small>
+CHARACTER
+</small>
+
+<h2>
+นางสีดา
+</h2>
+
+</div>
+
+<div class="highlight">
+
+นางสีดาเป็นตัวละครสำคัญของรามเกียรติ์
+และมีบทบาทต่อการดำเนินเหตุการณ์
+โดยเฉพาะเรื่องราวความสัมพันธ์กับพระราม
+</div>
+
+<div class="grid" style="margin-top:25px">
+
+<div class="card">
+
+<h3>
+🌸 ความรัก
+</h3>
+
+<p>
+สะท้อนความสัมพันธ์
+และความผูกพันของตัวละคร
+</p>
+
+</div>
+
+<div class="card">
+
+<h3>
+🤍 ความมั่นคง
+</h3>
+
+<p>
+เป็นตัวละครที่มีความมั่นคง
+ต่อความสัมพันธ์และหน้าที่
+</p>
+
+</div>
+
+<div class="card">
+
+<h3>
+👸 ความสง่างาม
+</h3>
+
+<p>
+สะท้อนลีลาการแสดง
+ของตัวนางในนาฏศิลป์ไทย
+</p>
+
+</div>
+
+</div>
+
+</section>
+
+
+<!-- =====================================================
+     18 HANUMAN
+===================================================== -->
+
+<section class="slide">
+
+<div class="slide-number">
+18 / 35
+</div>
+
+<div class="section-title">
+
+<small>
+CHARACTER
+</small>
+
+<h2>
+หนุมาน
+</h2>
+
+</div>
+
+<div class="grid2">
+
+<div class="card">
+
+<div class="card-icon">
+🐒
+</div>
+
+<h3>
+บทบาท
+</h3>
+
+<p>
+เป็นทหารเอกฝ่ายพระราม
+และมีบทบาทสำคัญในหลายเหตุการณ์
+ของรามเกียรติ์
+</p>
+
+</div>
+
+<div class="card">
+
+<h3>
+ลักษณะเด่น
+</h3>
+
+<ul>
+
+<li>
+กล้าหาญ
+</li>
+
+<li>
+คล่องแคล่ว
+</li>
+
+<li>
+มีไหวพริบ
+</li>
+
+<li>
+มีความสามารถในการต่อสู้
+</li>
+
+</ul>
+
+</div>
+
+</div>
+
+</section>
+
+
+<!-- =====================================================
+     19 THOSAKAN
+===================================================== -->
+
+<section class="slide">
+
+<div class="slide-number">
+19 / 35
+</div>
+
+<div class="section-title">
+
+<small>
+CHARACTER
+</small>
+
+<h2>
+ทศกัณฐ์
+</h2>
+
+</div>
+
+<div class="highlight">
+
+ทศกัณฐ์เป็นกษัตริย์แห่งกรุงลงกา
+และเป็นตัวละครสำคัญฝ่ายตรงข้ามพระราม
+ในเรื่องรามเกียรติ์
+</div>
+
+<div class="grid" style="margin-top:25px">
+
+<div class="card">
+
+<h3>
+👹 อำนาจ
+</h3>
+
+<p>
+เป็นผู้นำของกรุงลงกา
+และมีบทบาทต่อเหตุการณ์สำคัญ
+</p>
+
+</div>
+
+<div class="card">
+
+<h3>
+⚔️ ความขัดแย้ง
+</h3>
+
+<p>
+เป็นศูนย์กลางของความขัดแย้ง
+ระหว่างฝ่ายลงกากับฝ่ายพระราม
+</p>
+
+</div>
+
+<div class="card">
+
+<h3>
+🎭 การแสดง
+</h3>
+
+<p>
+เป็นตัวละครที่มีลีลาการแสดง
+และเครื่องแต่งกายโดดเด่น
+</p>
+
+</div>
+
+</div>
+
+</section>
+
+
+<!-- =====================================================
+     20 RAMAKIEN
+===================================================== -->
+
+<section class="slide">
+
+<div class="slide-number">
+20 / 35
+</div>
+
+<div class="section-title">
+
+<small>
+RAMAKIEN
+</small>
+
+<h2>
+รามเกียรติ์กับโขน
+</h2>
+
+</div>
+
+<div class="grid2">
+
+<div class="card">
+
+<h3>
+📖 วรรณคดี
+</h3>
+
+<p>
+รามเกียรติ์เป็นแหล่งเรื่องราว
+และตัวละครสำคัญสำหรับการแสดงโขน
+</p>
+
+</div>
+
+<div class="card">
+
+<h3>
+🎭 การนำมาสร้างการแสดง
+</h3>
+
+<p>
+เนื้อเรื่องสามารถแบ่งเป็นตอนต่าง ๆ
+เพื่อนำมาจัดแสดงให้เหมาะสมกับโอกาส
+</p>
+
+</div>
+
+<div class="card">
+
+<h3>
+⚔️ ฉากสงคราม
+</h3>
+
+<p>
+เป็นฉากที่แสดงให้เห็น
+ความสามารถด้านท่ารำและการเคลื่อนไหว
+</p>
+
+</div>
+
+<div class="card">
+
+<h3>
+❤️ ความสัมพันธ์
+</h3>
+
+<p>
+มีทั้งเรื่องความรัก ครอบครัว
+หน้าที่ และความขัดแย้ง
+</p>
+
+</div>
+
+</div>
+
+</section>
+
+
+<!-- =====================================================
+     21 STAGE
+===================================================== -->
+
+<section class="slide">
+
+<div class="slide-number">
+21 / 35
+</div>
+
+<div class="section-title">
+
+<small>
+STAGE
+</small>
+
+<h2>
+โรงและพื้นที่การแสดง
+</h2>
+
+</div>
+
+<div class="grid2">
+
+<div class="card">
+
+<h3>
+🏛️ โรงแสดง
+</h3>
+
+<p>
+การจัดพื้นที่แสดงต้องเอื้อให้ผู้ชม
+สามารถมองเห็นท่ารำ
+และติดตามการดำเนินเรื่องได้
+</p>
+
+</div>
+
+<div class="card">
+
+<h3>
+🎭 พื้นที่ของผู้แสดง
+</h3>
+
+<p>
+ต้องมีพื้นที่เพียงพอ
+สำหรับการรำ การเต้น
+และการเคลื่อนไหว
+</p>
+
+</div>
+
+<div class="card">
+
+<h3>
+🎶 วงดนตรี
+</h3>
+
+<p>
+ดนตรีต้องอยู่ในตำแหน่ง
+ที่สามารถประกอบการแสดง
+ได้อย่างเหมาะสม
+</p>
+
+</div>
+
+<div class="card">
+
+<h3>
+💡 แสงและฉาก
+</h3>
+
+<p>
+การจัดแสงและฉากในยุคปัจจุบัน
+สามารถช่วยเพิ่มความน่าสนใจ
+ให้กับการนำเสนอ
+</p>
+
+</div>
+
+</div>
+
+</section>
+
+
+<!-- =====================================================
+     22 COMPARISON
+===================================================== -->
+
+<section class="slide">
+
+<div class="slide-number">
+22 / 35
+</div>
+
+<div class="section-title">
+
+<small>
+COMPARISON
+</small>
+
+<h2>
+เปรียบเทียบโขนแต่ละประเภท
+</h2>
+
+</div>
+
+<div class="table-wrap">
+
+<table>
+
+<thead>
+
+<tr>
+
+<th>
+ประเภท
+</th>
+
+<th>
+ลักษณะเด่น
+</th>
+
+<th>
+สถานที่/รูปแบบ
+</th>
+
+</tr>
+
+</thead>
+
+<tbody>
+
+<tr>
+
+<td>
+โขนกลางแปลง
+</td>
+
+<td>
+เน้นพื้นที่กว้างและฉากรบ
+</td>
+
+<td>
+กลางสนามหรือพื้นที่เปิด
+</td>
+
+</tr>
+
+<tr>
+
+<td>
+โขนโรงนอก
+</td>
+
+<td>
+มีราวสำหรับนั่ง
+</td>
+
+<td>
+โรงแสดง
+</td>
+
+</tr>
+
+<tr>
+
+<td>
+โขนหน้าจอ
+</td>
+
+<td>
+แสดงหน้าจอ
+</td>
+
+<td>
+เวทีหน้าจอ
+</td>
+
+</tr>
+
+<tr>
+
+<td>
+โขนโรงใน
+</td>
+
+<td>
+ผสมโขนกับละคร
+</td>
+
+<td>
+โรงแสดง
+</td>
+
+</tr>
+
+<tr>
+
+<td>
+โขนฉาก
+</td>
+
+<td>
+ใช้ฉากเปลี่ยนตามเรื่อง
+</td>
+
+<td>
+โรงหรือเวที
+</td>
+
+</tr>
+
+</tbody>
+
+</table>
+
+</div>
+
+</section>
+
+
+<!-- =====================================================
+     23 ART
+===================================================== -->
+
+<section class="slide">
+
+<div class="slide-number">
+23 / 35
+</div>
+
+<div class="section-title">
+
+<small>
+ART
+</small>
+
+<h2>
+คุณค่าด้านศิลปะ
+</h2>
+
+</div>
+
+<div class="grid">
+
+<div class="card">
+<div class="card-icon">💃</div>
+<h3>นาฏศิลป์</h3>
+<p>
+แสดงให้เห็นแบบแผนท่ารำ
+และภาษาท่าทางของไทย
+</p>
+</div>
+
+<div class="card">
+<div class="card-icon">🎶</div>
+<h3>ดุริยางค์</h3>
+<p>
+รวมดนตรีไทยและการขับร้อง
+เข้ากับการแสดง
+</p>
+</div>
+
+<div class="card">
+<div class="card-icon">🎨</div>
+<h3>งานช่าง</h3>
+<p>
+หัวโขน เครื่องแต่งกาย
+และเครื่องประดับล้วนเป็นงานฝีมือ
+</p>
+</div>
+
+</div>
+
+</section>
+
+
+<!-- =====================================================
+     24 CULTURE
+===================================================== -->
+
+<section class="slide">
+
+<div class="slide-number">
+24 / 35
+</div>
+
+<div class="section-title">
+
+<small>
+CULTURE
+</small>
+
+<h2>
+คุณค่าทางวัฒนธรรม
+</h2>
+
+</div>
+
+<div class="grid">
+
+<div class="card">
+<h3>🇹🇭 เอกลักษณ์ไทย</h3>
+<p>
+สะท้อนเอกลักษณ์ด้านภาษา
+ศิลปะ ดนตรี และนาฏศิลป์
+</p>
+</div>
+
+<div class="card">
+<h3>📜 ภูมิปัญญา</h3>
+<p>
+สะท้อนองค์ความรู้ที่สืบทอด
+จากครูสู่ศิษย์
+</p>
+</div>
+
+<div class="card">
+<h3>🤝 ชุมชน</h3>
+<p>
+การแสดงต้องอาศัยความร่วมมือ
+ของผู้เกี่ยวข้องหลายฝ่าย
+</p>
+</div>
+
+</div>
+
+</section>
+
+
+<!-- =====================================================
+     25 EDUCATION
+===================================================== -->
+
+<section class="slide">
+
+<div class="slide-number">
+25 / 35
+</div>
+
+<div class="section-title">
+
+<small>
+EDUCATION
+</small>
+
+<h2>
+คุณค่าด้านการศึกษา
+</h2>
+
+</div>
+
+<div class="grid2">
+
+<div class="card">
+
+<h3>
+📚 วรรณคดี
+</h3>
+
+<p>
+ช่วยให้นักเรียนเข้าใจรามเกียรติ์
+และวรรณคดีไทยมากขึ้น
+</p>
+
+</div>
+
+<div class="card">
+
+<h3>
+🎭 นาฏศิลป์
+</h3>
+
+<p>
+ทำให้เห็นความสัมพันธ์
+ระหว่างท่ารำ ดนตรี และการละคร
+</p>
+
+</div>
+
+<div class="card">
+
+<h3>
+🏛️ ประวัติศาสตร์
+</h3>
+
+<p>
+ช่วยศึกษาพัฒนาการ
+ของศิลปะและวัฒนธรรมไทย
+</p>
+
+</div>
+
+<div class="card">
+
+<h3>
+🧠 ทักษะชีวิต
+</h3>
+
+<p>
+สอนเรื่องความอดทน
+ความรับผิดชอบ และการทำงานร่วมกัน
+</p>
+
+</div>
+
+</div>
+
+</section>
+
+
+<!-- =====================================================
+     26 CONSERVATION
+===================================================== -->
+
+<section class="slide">
+
+<div class="slide-number">
+26 / 35
+</div>
+
+<div class="section-title">
+
+<small>
+CONSERVATION
+</small>
+
+<h2>
+การอนุรักษ์โขน
+</h2>
+
+</div>
+
+<div class="highlight">
+
+การอนุรักษ์ไม่ได้หมายถึงการเก็บรักษาไว้เพียงอย่างเดียว
+แต่รวมถึงการเรียนรู้ ถ่ายทอด และทำให้คนรุ่นใหม่
+เห็นคุณค่าของศิลปะการแสดงไทย
+</div>
+
+<div class="grid" style="margin-top:25px">
+
+<div class="card">
+<h3>📖 เรียนรู้</h3>
+<p>
+ศึกษาองค์ประกอบและประวัติของโขน
+</p>
+</div>
+
+<div class="card">
+<h3>💃 ฝึกฝน</h3>
+<p>
+ส่งเสริมการเรียนท่ารำและดนตรีไทย
+</p>
+</div>
+
+<div class="card">
+<h3>🎭 สนับสนุน</h3>
+<p>
+สนับสนุนการแสดงและกิจกรรมทางวัฒนธรรม
+</p>
+</div>
+
+<div class="card">
+<h3>📱 เผยแพร่</h3>
+<p>
+ใช้สื่อดิจิทัลเผยแพร่ความรู้
+อย่างถูกต้องและสร้างสรรค์
+</p>
+</div>
+
+</div>
+
+</section>
+
+
+<!-- =====================================================
+     27 MODERN
+===================================================== -->
+
+<section class="slide">
+
+<div class="slide-number">
+27 / 35
+</div>
+
+<div class="section-title">
+
+<small>
+MODERN ERA
+</small>
+
+<h2>
+โขนกับคนรุ่นใหม่
+</h2>
+
+</div>
+
+<div class="grid">
+
+<div class="card">
+
+<div class="card-icon">
+📱
+</div>
+
+<h3>
+สื่อออนไลน์
+</h3>
+
+<p>
+เว็บไซต์และวิดีโอสามารถช่วย
+เผยแพร่ความรู้เกี่ยวกับโขน
+</p>
+
+</div>
+
+<div class="card">
+
+<div class="card-icon">
+🏫
+</div>
+
+<h3>
+สถานศึกษา
+</h3>
+
+<p>
+โรงเรียนสามารถใช้โขน
+เป็นสื่อการเรียนรู้วัฒนธรรมไทย
+</p>
+
+</div>
+
+<div class="card">
+
+<div class="card-icon">
+🎬
+</div>
+
+<h3>
+เทคโนโลยี
+</h3>
+
+<p>
+แสง สี เสียง และสื่อดิจิทัล
+ช่วยสร้างประสบการณ์ใหม่ในการชม
+</p>
+
+</div>
+
+</div>
+
+</section>
+
+
+<!-- =====================================================
+     28 CHALLENGES
+===================================================== -->
+
+<section class="slide">
+
+<div class="slide-number">
+28 / 35
+</div>
+
+<div class="section-title">
+
+<small>
+CHALLENGES
+</small>
+
+<h2>
+ความท้าทายในการสืบทอด
+</h2>
+
+</div>
+
+<div class="grid2">
+
+<div class="card">
+
+<h3>
+⏳ ต้องใช้เวลา
+</h3>
+
+<p>
+การฝึกนาฏศิลป์และดนตรีไทย
+ต้องใช้เวลาและความต่อเนื่อง
+</p>
+
+</div>
+
+<div class="card">
+
+<h3>
+👨‍🎓 ความสนใจของเยาวชน
+</h3>
+
+<p>
+ต้องนำเสนอเนื้อหาให้เข้าถึง
+คนรุ่นใหม่ได้ง่ายขึ้น
+</p>
+
+</div>
+
+<div class="card">
+
+<h3>
+💰 ต้นทุนการจัดแสดง
+</h3>
+
+<p>
+เครื่องแต่งกาย เครื่องดนตรี
+และการจัดเวทีต้องใช้ทรัพยากร
+</p>
+
+</div>
+
+<div class="card">
+
+<h3>
+📱 การสื่อสาร
+</h3>
+
+<p>
+ควรใช้สื่อใหม่ควบคู่กับ
+การรักษาความถูกต้องของเนื้อหา
+</p>
+
+</div>
+
+</div>
+
+</section>
+
+
+<!-- =====================================================
+     29 FUTURE
+===================================================== -->
+
+<section class="slide">
+
+<div class="slide-number">
+29 / 35
+</div>
+
+<div class="section-title">
+
+<small>
+FUTURE
+</small>
+
+<h2>
+แนวทางในอนาคต
+</h2>
+
+</div>
+
+<div class="grid">
+
+<div class="card">
+<h3>🎓 การเรียนรู้</h3>
+<p>
+สร้างกิจกรรมที่ทำให้เยาวชน
+เข้าถึงนาฏศิลป์ได้ง่ายขึ้น
+</p>
+</div>
+
+<div class="card">
+<h3>💻 เทคโนโลยี</h3>
+<p>
+ใช้เว็บไซต์และสื่อดิจิทัล
+จัดเก็บองค์ความรู้
+</p>
+</div>
+
+<div class="card">
+<h3>🌏 การเผยแพร่</h3>
+<p>
+นำเสนอศิลปวัฒนธรรมไทย
+ให้คนทั่วไปเข้าใจได้ง่าย
+</p>
+</div>
+
+</div>
+
+</section>
+
+
+<!-- =====================================================
+     30 BENEFITS
+===================================================== -->
+
+<section class="slide">
+
+<div class="slide-number">
+30 / 35
+</div>
+
+<div class="section-title">
+
+<small>
+LESSONS
+</small>
+
+<h2>
+สิ่งที่ได้รับจากการศึกษา
+</h2>
+
+</div>
+
+<div class="grid2">
+
+<div class="card">
+
+<h3>
+1. ความอดทน
+</h3>
+
+<p>
+ศิลปะที่มีแบบแผนต้องอาศัย
+การฝึกฝนอย่างต่อเนื่อง
+</p>
+
+</div>
+
+<div class="card">
+
+<h3>
+2. ความสามัคคี
+</h3>
+
+<p>
+การแสดงต้องทำงานร่วมกัน
+หลายฝ่าย
+</p>
+
+</div>
+
+<div class="card">
+
+<h3>
+3. ความรับผิดชอบ
+</h3>
+
+<p>
+ทุกคนต้องทำหน้าที่ของตน
+ให้ดีที่สุด
+</p>
+
+</div>
+
+<div class="card">
+
+<h3>
+4. ความภาคภูมิใจ
+</h3>
+
+<p>
+ช่วยให้เห็นคุณค่า
+ของศิลปวัฒนธรรมไทย
+</p>
+
+</div>
+
+</div>
+
+</section>
+
+
+<!-- =====================================================
+     31 SUMMARY
+===================================================== -->
+
+<section class="slide">
+
+<div class="slide-number">
+31 / 35
+</div>
+
+<div class="section-title">
+
+<small>
+SUMMARY
+</small>
+
+<h2>
+สรุป
+</h2>
+
+</div>
+
+<div class="quote">
+
+<span class="quote-mark">
+“
+</span>
+
+โขนโรงในคือศิลปะการแสดง
+ที่สะท้อนความประณีต
+ภูมิปัญญา และเอกลักษณ์ของไทย
+
+</div>
+
+<div class="highlight">
+
+โขนโรงในมีความสำคัญ
+ทั้งด้านนาฏศิลป์ ดนตรี วรรณคดี
+งานช่าง และวัฒนธรรม
+การเรียนรู้โขนจึงเป็นการเรียนรู้
+ส่วนหนึ่งของมรดกทางวัฒนธรรมไทย
+</div>
+
+</section>
+
+
+<!-- =====================================================
+     32 QUIZ
+===================================================== -->
+
+<section class="slide">
+
+<div class="slide-number">
+32 / 35
+</div>
+
+<div class="section-title">
+
+<small>
+MINI QUIZ
+</small>
+
+<h2>
+แบบทดสอบท้ายการนำเสนอ
+</h2>
+
+</div>
+
+<div class="quiz">
+
+<div class="question">
+
+<h3>
+1. โขนโรงในเกิดจากการผสมผสานระหว่างอะไร?
+</h3>
+
+<label class="option">
+
+<input
+type="radio"
+name="q1"
+value="a"
+>
+
+โขนกับละคร
+
+</label>
+
+<label class="option">
+
+<input
+type="radio"
+name="q1"
+value="b"
+>
+
+โขนกับภาพยนตร์
+
+</label>
+
+<label class="option">
+
+<input
+type="radio"
+name="q1"
+value="c"
+>
+
+ละครกับหนังตะลุง
+
+</label>
+
+</div>
+
+
+<div class="question">
+
+<h3>
+2. วรรณคดีสำคัญที่เกี่ยวข้องกับโขนคือ?
+</h3>
+
+<label class="option">
+
+<input
+type="radio"
+name="q2"
+value="a"
+>
+
+พระอภัยมณี
+
+</label>
+
+<label class="option">
+
+<input
+type="radio"
+name="q2"
+value="b"
+>
+
+รามเกียรติ์
+
+</label>
+
+<label class="option">
+
+<input
+type="radio"
+name="q2"
+value="c"
+>
+
+ขุนช้างขุนแผน
+
+</label>
+
+</div>
+
+
+<div class="question">
+
+<h3>
+3. หนุมานเป็นตัวละครประเภทใด?
+</h3>
+
+<label class="option">
+
+<input
+type="radio"
+name="q3"
+value="a"
+>
+
+ตัวลิง
+
+</label>
+
+<label class="option">
+
+<input
+type="radio"
+name="q3"
+value="b"
+>
+
+ตัวยักษ์
+
+</label>
+
+<label class="option">
+
+<input
+type="radio"
+name="q3"
+value="c"
+>
+
+ตัวนาง
+
+</label>
+
+</div>
+
+
+<button
+class="quiz-btn"
+onclick="checkQuiz()"
+>
+ตรวจคำตอบ
+</button>
+
+<div id="quizResult"></div>
+
+</div>
+
+</section>
+
+
+<!-- =====================================================
+     33 SOURCES
+===================================================== -->
+
+<section class="slide">
+
+<div class="slide-number">
+33 / 35
+</div>
+
+<div class="section-title">
+
+<small>
+REFERENCES
+</small>
+
+<h2>
+แหล่งอ้างอิง
+</h2>
+
+</div>
+
+<div class="source">
+
+<div class="source-number">
+01
+</div>
+
+<div>
+
+<h3>
+กรมศิลปากร
+</h3>
+
+<p>
+ข้อมูลประเภทของการแสดงโขน
+และองค์ประกอบของโขน
+</p>
+
+</div>
+
+</div>
+
+
+<div class="source">
+
+<div class="source-number">
+02
+</div>
+
+<div>
+
+<h3>
+สำนักการสังคีต กรมศิลปากร
+</h3>
+
+<p>
+ข้อมูลเกี่ยวกับประเภทและรูปแบบ
+ของการแสดงโขน
+</p>
+
+</div>
+
+</div>
+
+
+<div class="source">
+
+<div class="source-number">
+03
+</div>
+
+<div>
+
+<h3>
+สำนักราชบัณฑิตยสภา
+</h3>
+
+<p>
+บทความวิชาการเกี่ยวกับประวัติ
+และวิวัฒนาการของโขน
+</p>
+
+</div>
+
+</div>
+
+
+<div class="source">
+
+<div class="source-number">
+04
+</div>
+
+<div>
+
+<h3>
+จุฬาลงกรณ์มหาวิทยาลัย
+</h3>
+
+<p>
+งานวิชาการเกี่ยวกับแบบแผน
+และกลวิธีการพากย์–เจรจาโขน
+</p>
+
+</div>
+
+</div>
+
+</section>
+
+
+<!-- =====================================================
+     34 MEMBERS
+===================================================== -->
+
+<section class="slide">
+
+<div class="slide-number">
+34 / 35
+</div>
+
+<div
+class="section-title"
+style="text-align:center"
+>
+
+<small>
+GROUP MEMBERS
+</small>
+
+<h2>
+สมาชิกผู้จัดทำ
+</h2>
+
+<p style="margin:auto">
+งานกลุ่ม เรื่อง “โขนโรงใน”
+</p>
+
+</div>
+
+
+<div class="members">
+
+<div class="member">
+
+<div class="member-number">
+01
+</div>
+
+<h3>
+น.ส.กชพรรณ
+</h3>
+
+</div>
+
+
+<div class="member">
+
+<div class="member-number">
+02
+</div>
+
+<h3>
+น.ส.นันทิญา
+</h3>
+
+</div>
+
+
+<div class="member">
+
+<div class="member-number">
+03
+</div>
+
+<h3>
+น.ส.อริสรา
+</h3>
+
+</div>
+
+
+<div class="member">
+
+<div class="member-number">
+04
+</div>
+
+<h3>
+นายณัฐวัตร
+</h3>
+
+</div>
+
+
+<div class="member">
+
+<div class="member-number">
+05
+</div>
+
+<h3>
+นายเสกสรรณ์
+</h3>
+
+</div>
+
+
+<div class="member">
+
+<div class="member-number">
+06
+</div>
+
+<h3>
+นายพัชรพล
+</h3>
+
+</div>
+
+</div>
+
+
+<div class="footer">
+
+จัดทำเพื่อประกอบการเรียนรู้
+และนำเสนอหน้าชั้นเรียน
+
+</div>
+
+</section>
+
+
+<!-- =====================================================
+     35 END
+===================================================== -->
+
+<section class="slide cover">
+
+<div class="cover-inner">
+
+<span class="badge">
+END OF PRESENTATION
+</span>
+
+<h1
+style="
+font-size:
+clamp(55px,9vw,110px)
+"
+>
+ขอบคุณครับ
+</h1>
+
+<div class="gold-line"></div>
+
+<h2>
+โขนโรงใน
+</h2>
+
+<p
+class="cover-sub"
+style="margin-top:25px"
+>
+มีคำถามหรือข้อสงสัย
+สามารถสอบถามได้ครับ
+</p>
+
+</div>
+
+</section>
+
+</div>
+
+
+<!-- NAVIGATION -->
+
+<button
+class="fullscreen"
+onclick="toggleFullscreen()"
+>
+⛶ เต็มจอ
+</button>
+
+
+<div class="controls">
+
+<button
+onclick="prevSlide()"
+>
+‹
+</button>
+
+<button
+onclick="nextSlide()"
+>
+›
+</button>
+
+</div>
+
+
+<div
+class="dots"
+id="dots"
+>
+</div>
+
+
+<div
+class="progress"
+id="progress"
+>
+</div>
+
+
+<script>
+
+/* ======================================
+   SLIDE SYSTEM
+====================================== */
+
+const slides =
+document.querySelectorAll(".slide");
+
+const dots =
+document.getElementById("dots");
+
+const progress =
+document.getElementById("progress");
+
+let current = 0;
+
+
+/* CREATE DOTS */
+
+slides.forEach(
+  (_,index)=>{
+
+    const dot =
+    document.createElement("div");
+
+    dot.className="dot";
+
+    dot.onclick=()=>{
+      current=index;
+      update();
+    };
+
+    dots.appendChild(dot);
+
+  }
+);
+
+
+const dotList =
+document.querySelectorAll(".dot");
+
+
+/* UPDATE */
+
+function update(){
+
+  slides.forEach(
+    (slide,index)=>{
+
+      slide.classList.toggle(
+        "active",
+        index===current
+      );
+
+    }
+  );
+
+
+  dotList.forEach(
+    (dot,index)=>{
+
+      dot.classList.toggle(
+        "active",
+        index===current
+      );
+
+    }
+  );
+
+
+  progress.style.width =
+    (
+      (current+1)
+      /
+      slides.length
+      *
+      100
+    )+"%";
+
+}
+
+
+/* NEXT */
+
+function nextSlide(){
+
+  current++;
+
+  if(current>=slides.length){
+
+    current=0;
+
+  }
+
+  update();
+
+}
+
+
+/* PREVIOUS */
+
+function prevSlide(){
+
+  current--;
+
+  if(current<0){
+
+    current=
+      slides.length-1;
+
+  }
+
+  update();
+
+}
+
+
+/* ======================================
+   KEYBOARD
+====================================== */
+
+document.addEventListener(
+"keydown",
+e=>{
+
+  if(
+    e.key==="ArrowRight" ||
+    e.key===" " ||
+    e.key==="PageDown"
+  ){
+
+    e.preventDefault();
+
+    nextSlide();
+
+  }
+
+
+  if(
+    e.key==="ArrowLeft" ||
+    e.key==="PageUp"
+  ){
+
+    e.preventDefault();
+
+    prevSlide();
+
+  }
+
+
+  if(e.key==="Home"){
+
+    current=0;
+
+    update();
+
+  }
+
+
+  if(e.key==="End"){
+
+    current=
+      slides.length-1;
+
+    update();
+
+  }
+
+});
+
+
+/* ======================================
+   SWIPE MOBILE
+====================================== */
+
+let touchStartX=0;
+
+document.addEventListener(
+"touchstart",
+e=>{
+
+  touchStartX =
+    e.changedTouches[0].screenX;
+
+}
+);
+
+
+document.addEventListener(
+"touchend",
+e=>{
+
+  const touchEndX =
+    e.changedTouches[0].screenX;
+
+  const distance =
+    touchEndX-touchStartX;
+
+
+  if(Math.abs(distance)>60){
+
+    if(distance<0){
+
+      nextSlide();
+
+    }else{
+
+      prevSlide();
+
+    }
+
+  }
+
+});
+
+
+/* ======================================
+   FULLSCREEN
+====================================== */
+
+function toggleFullscreen(){
+
+  if(!document.fullscreenElement){
+
+    document.documentElement
+      .requestFullscreen();
+
+  }else{
+
+    document.exitFullscreen();
+
+  }
+
+}
+
+
+/* ======================================
+   QUIZ
+====================================== */
+
+function checkQuiz(){
+
+  let score=0;
+
+
+  const q1 =
+    document.querySelector(
+      'input[name="q1"]:checked'
+    );
+
+  const q2 =
+    document.querySelector(
+      'input[name="q2"]:checked'
+    );
+
+  const q3 =
+    document.querySelector(
+      'input[name="q3"]:checked'
+    );
+
+
+  if(q1 && q1.value==="a"){
+    score++;
+  }
+
+
+  if(q2 && q2.value==="b"){
+    score++;
+  }
+
+
+  if(q3 && q3.value==="a"){
+    score++;
+  }
+
+
+  document.getElementById(
+    "quizResult"
+  ).innerHTML =
+    `ได้คะแนน ${score} / 3 คะแนน 🎉`;
+
+}
+
+
+/* ======================================
+   INITIAL
+====================================== */
+
+update();
+
+</script>
+
+</body>
+</html>
